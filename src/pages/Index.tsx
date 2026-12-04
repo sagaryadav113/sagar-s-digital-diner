@@ -15,11 +15,7 @@ import {
   Terminal,
   X,
 } from "lucide-react";
-import {
-  BioToolsDiagram,
-  BooffInDiagram,
-  LncRnaDiagram,
-} from "@/components/ProjectDiagrams";
+import { LncRnaDiagram } from "@/components/ProjectDiagrams";
 
 const TECH_STACK = [
   { name: "H-DOCK & AutoDock Vina", category: "Docking", Icon: Atom },
@@ -65,7 +61,8 @@ const FEATURED_WORK = [
     tags: ["3Dmol.js", "JavaScript", "Zenodo DOI"],
     href: "https://biotools-suit.vercel.app",
     linkLabel: "biotools-suit.vercel.app",
-    Diagram: BioToolsDiagram,
+    image: "/images/biotools-preview.jpg",
+    imageAlt: "BioTools CADD browser-native molecular modeling interface",
   },
   {
     title: "BOOFFIN & BRINGE",
@@ -74,7 +71,8 @@ const FEATURED_WORK = [
     tags: ["Research Network", "AI Digest", "Full-Stack"],
     href: "https://letsbooffin.com",
     linkLabel: "letsbooffin.com",
-    Diagram: BooffInDiagram,
+    image: "/images/booffin-preview.jpg",
+    imageAlt: "BooffIn scientific social network and research digest interface",
   },
   {
     title: "LNCRNA–PROTEIN DOCKING",
@@ -337,8 +335,17 @@ const Index = () => {
                   key={project.title}
                   className="flex flex-col overflow-hidden rounded-xl border border-[#E5E2DC] bg-white transition-colors hover:border-[#CFCBC2]"
                 >
-                  <div className="aspect-[16/9] w-full border-b border-[#E5E2DC] bg-[#F4F2ED]">
-                    <Diagram />
+                  <div className="aspect-[16/9] w-full overflow-hidden border-b border-[#E5E2DC] bg-[#F4F2ED]">
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-top"
+                      />
+                    ) : (
+                      Diagram && <Diagram />
+                    )}
                   </div>
 
                   <div className="flex flex-1 flex-col p-5">
