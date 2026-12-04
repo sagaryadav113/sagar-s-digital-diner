@@ -344,6 +344,14 @@ const Index = () => {
                   GitHub
                 </a>
                 <a
+                  href="https://www.linkedin.com/in/sagar-yadav-40a550342"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#174D3A] underline decoration-[#E5E2DC] underline-offset-4 hover:decoration-[#174D3A]"
+                >
+                  LinkedIn
+                </a>
+                <a
                   href="https://x.com/sagaryadav11_"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -419,6 +427,14 @@ const Index = () => {
                   className="transition-colors hover:text-[#111111]"
                 >
                   ORCID
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/sagar-yadav-40a550342"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-[#111111]"
+                >
+                  LinkedIn
                 </a>
               </div>
             </div>
