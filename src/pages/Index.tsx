@@ -1,5 +1,20 @@
 import { useState } from "react";
-import { ArrowUpRight, Github, Mail, Menu, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Atom,
+  Brain,
+  Code2,
+  Database,
+  Dna,
+  FlaskConical,
+  GitBranch,
+  Github,
+  Mail,
+  Menu,
+  Microscope,
+  Terminal,
+  X,
+} from "lucide-react";
 import {
   BioToolsDiagram,
   BooffInDiagram,
@@ -7,13 +22,39 @@ import {
 } from "@/components/ProjectDiagrams";
 
 const TECH_STACK = [
-  { name: "H-DOCK & Vina", category: "Docking" },
-  { name: "PyMOL & 3Dmol.js", category: "3D Viz" },
-  { name: "ViennaRNA & catRAPID", category: "RNA" },
-  { name: "Python", category: "Lang" },
-  { name: "JavaScript / HTML", category: "Web" },
-  { name: "Supabase", category: "Data" },
-  { name: "Git & Vercel", category: "Infra" },
+  { name: "H-DOCK & AutoDock Vina", category: "Docking", Icon: Atom },
+  { name: "PyMOL & 3Dmol.js", category: "3D Viz", Icon: Microscope },
+  { name: "ViennaRNA & catRAPID", category: "RNA", Icon: Dna },
+  { name: "Clustal Omega & BLAST", category: "Sequence", Icon: Brain },
+  { name: "Ecotoxicology & Bioassays", category: "Wet Lab", Icon: FlaskConical },
+  { name: "Python & Biopython", category: "Bioinfo", Icon: Terminal },
+  { name: "JavaScript / HTML", category: "Web", Icon: Code2 },
+  { name: "Supabase", category: "Data", Icon: Database },
+  { name: "Git & Vercel", category: "Infra", Icon: GitBranch },
+];
+
+const LAB_HIGHLIGHTS = [
+  {
+    title: "lncRNA–Protein Structural Docking",
+    detail:
+      "Modeling RNA secondary structures, binding pockets, and chromatin-remodeling complexes with H-DOCK & PyMOL.",
+    badge: "In Silico",
+    Icon: Dna,
+  },
+  {
+    title: "Neuroscience & Ecotoxicology Lab",
+    detail:
+      "Investigating neuroinflammation pathways and toxicant bioassay responses across academic & CSIR-IITR lab workflows.",
+    badge: "Wet Lab",
+    Icon: FlaskConical,
+  },
+  {
+    title: "Browser-Native Bioinformatics",
+    detail:
+      "Building zero-install scientific software and 3D molecular visualizers archived with permanent Zenodo DOIs.",
+    badge: "Open Science",
+    Icon: Microscope,
+  },
 ];
 
 const FEATURED_WORK = [
@@ -194,37 +235,30 @@ const Index = () => {
           </div>
 
           <div className="flex flex-col items-center self-center md:self-auto">
-            <div className="flex h-[148px] w-[148px] items-center justify-center overflow-hidden rounded-full border border-[#E5E2DC] bg-white shadow-sm">
+            <div className="flex h-44 w-44 items-center justify-center overflow-hidden rounded-full border border-[#E5E2DC] bg-white shadow-sm sm:h-[208px] sm:w-[208px]">
               {!imgError ? (
                 <img
                   src="/headshot.jpg"
                   alt="Sagar Yadav"
-                  width={148}
-                  height={148}
+                  width={208}
+                  height={208}
                   onError={() => setImgError(true)}
                   className="h-full w-full object-cover object-top"
                 />
               ) : (
                 <span
                   aria-label="Sagar Yadav initials"
-                  className="flex h-full w-full items-center justify-center bg-[#E8F0EC] text-3xl font-semibold tracking-tight text-[#174D3A]"
+                  className="flex h-full w-full items-center justify-center bg-[#E8F0EC] text-4xl font-semibold tracking-tight text-[#174D3A]"
                 >
                   SY
                 </span>
               )}
             </div>
-            <div className="mt-3.5 inline-flex items-center gap-2 rounded-full border border-[#E5E2DC] bg-white px-3.5 py-1 text-xs font-medium text-[#174D3A]">
-              <span
-                className="h-2 w-2 rounded-full bg-[#174D3A]"
-                aria-hidden="true"
-              />
-              Research &amp; Open Science
-            </div>
           </div>
         </section>
 
         {/* Section 1: Research & Tech Stack */}
-        <section aria-labelledby="stack-heading" className="pb-14">
+        <section aria-labelledby="stack-heading" className="pb-12">
           <h2
             id="stack-heading"
             className="text-[15px] font-semibold tracking-[-0.01em] text-[#111111]"
@@ -232,17 +266,57 @@ const Index = () => {
             Research &amp; tech stack
           </h2>
           <div className="mt-3.5 flex flex-wrap gap-2.5">
-            {TECH_STACK.map((item) => (
-              <div
-                key={item.name}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#E5E2DC] bg-white px-3 py-1.5 text-sm font-medium text-[#111111]"
-              >
-                <span className="rounded bg-[#E8F0EC] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#174D3A]">
-                  {item.category}
-                </span>
-                <span>{item.name}</span>
-              </div>
-            ))}
+            {TECH_STACK.map((item) => {
+              const Icon = item.Icon;
+              return (
+                <div
+                  key={item.name}
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#E5E2DC] bg-white px-3 py-1.5 text-sm font-medium text-[#111111]"
+                >
+                  <span className="inline-flex items-center gap-1 rounded bg-[#E8F0EC] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#174D3A]">
+                    <Icon className="h-3 w-3" aria-hidden="true" />
+                    {item.category}
+                  </span>
+                  <span>{item.name}</span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Science, Lab & Bioinformatics Focus */}
+        <section aria-labelledby="lab-heading" className="pb-14">
+          <h2
+            id="lab-heading"
+            className="text-[15px] font-semibold tracking-[-0.01em] text-[#111111]"
+          >
+            Science, lab &amp; bioinformatics
+          </h2>
+          <div className="mt-3.5 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {LAB_HIGHLIGHTS.map((item) => {
+              const Icon = item.Icon;
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-xl border border-[#E5E2DC] bg-white p-4 transition-colors hover:border-[#CFCBC2]"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#E8F0EC] text-[#174D3A]">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="rounded-full border border-[#E5E2DC] bg-[#FAF9F6] px-2.5 py-0.5 text-[11px] font-medium text-[#555555]">
+                      {item.badge}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-[14px] font-semibold text-[#111111]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-[13px] leading-[1.55] text-[#555555]">
+                    {item.detail}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </section>
 
