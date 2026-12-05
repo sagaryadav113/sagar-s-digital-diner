@@ -9,12 +9,24 @@ import {
   FlaskConical,
   Github,
   GraduationCap,
+  Images,
   Mail,
   Menu,
   Microscope,
+  Trash2,
+  Upload,
   X,
 } from "lucide-react";
-import { LncRnaDiagram } from "@/components/ProjectDiagrams";
+import { AchievementGallery } from "@/components/AchievementGallery";
+import achievementImagesManifest from "@/data/achievementImages.json";
+
+const AFFILIATIONS = [
+  { name: "Amity University", src: "/images/affiliations/amity.png" },
+  { name: "IBRO", src: "/images/affiliations/ibro.png" },
+  { name: "CSIR–IITR Lucknow", src: "/images/affiliations/iitr.png" },
+  { name: "IIT Delhi", src: "/images/affiliations/iitd.png" },
+  { name: "IIT Madras", src: "/images/affiliations/iitm.png" },
+];
 
 const EDUCATION = [
   {
@@ -22,23 +34,38 @@ const EDUCATION = [
     degree: "Bachelor of Science (BS), Neuroscience",
     period: "Sep 2024 – Sep 2028",
     note: "Amity Institute of Neuropsychology & Neurosciences (AINN)",
+    logo: "/images/amity-logo.png",
+    logoAlt: "Amity University logo",
   },
   {
     institution: "City Montessori School, Lucknow",
     degree: "Primary & Secondary Education",
     period: "Apr 2010 – Apr 2022",
     note: "Lucknow, Uttar Pradesh",
+    logo: "/images/cms-logo.png",
+    logoAlt: "City Montessori School logo",
   },
 ];
 
 const RESEARCH_PROJECTS = [
+  {
+    title: "LNCRNA–ASD & SCHIZOPHRENIA DOCKING",
+    badge: "Computational Biology",
+    description:
+      "Analyzing the role of long non-coding RNAs (lncRNAs) with major ASD-related proteins across human developmental stages, alongside batch molecular docking and interaction visualization of FDA-approved drugs against schizophrenia targets.",
+    tags: ["H-DOCK", "Batch Docking", "PyMOL", "ViennaRNA"],
+    href: "https://orcid.org/0009-0009-0994-7886",
+    linkLabel: "ORCID Profile",
+    image: "/images/docking-preview.jpg",
+    imageAlt: "PyMOL and AutoDockTools molecular docking visualization",
+  },
   {
     title: "BIO-TOOLS SUITE",
     badge: "Open-Source Platform",
     description:
       "Browser-native drug screening and design platform supporting protein–small molecule, protein–RNA/DNA, protein–protein, and protein–peptide docking, plus in-browser transcriptomics & differential expression (Enhanced Volcano Plot, Dual-Panel PCA with marginal distributions, Multi-Cohort Pathway Dot Matrix, and DEG candidates).",
     tags: ["AutoDock Vina", "3Dmol.js", "Transcriptomics", "Zenodo DOI"],
-    href: "https://biotools-suit.vercel.app",
+    href: "https://biotools-suite.vercel.app/",
     linkLabel: "Launch BioTools Suite",
     image: "/images/biotools-preview.jpg",
     imageAlt: "BioTools CADD browser-native molecular modeling interface",
@@ -53,16 +80,6 @@ const RESEARCH_PROJECTS = [
     linkLabel: "Visit BooffIn",
     image: "/images/booffin-preview.jpg",
     imageAlt: "BooffIn scientific social network and research digest interface",
-  },
-  {
-    title: "LNCRNA–ASD & SCHIZOPHRENIA DOCKING",
-    badge: "Computational Biology",
-    description:
-      "Analyzing the role of long non-coding RNAs (lncRNAs) with major ASD-related proteins across human developmental stages, alongside batch molecular docking and interaction visualization of FDA-approved drugs against schizophrenia targets.",
-    tags: ["H-DOCK", "Batch Docking", "PyMOL", "ViennaRNA"],
-    href: "https://orcid.org/0009-0009-0994-7886",
-    linkLabel: "ORCID Profile",
-    Diagram: LncRnaDiagram,
   },
   {
     title: "ZEBRAFISH BEHAVIORAL DEEP LEARNING",
@@ -172,56 +189,99 @@ const PUBLICATIONS = [
   },
 ];
 
-const ACHIEVEMENTS = [
+interface AchievementItem {
+  id: string;
+  title: string;
+  detail: string;
+  images: string[];
+  href?: string;
+  linkLabel?: string;
+}
+
+const ACHIEVEMENTS: AchievementItem[] = [
   {
+    id: "class-representative",
     title: "Class Representative (2024 – 2026)",
     detail:
       "Served as Class Representative for 2 years at Amity University, Noida.",
+    images: [],
   },
   {
-    title: "CSIR–IITR Summer Research Internship",
+    id: "udemy-docking-md",
+    title: "Molecular Docking & MD Simulation Certification (July 2026)",
+    detail:
+      "Completed specialized bioinformatics training on molecular docking and molecular dynamics simulation on Udemy.",
+    images: [],
+    href: "https://www.udemy.com/share/105vCm3@pjRMhJdLwJZgwFpRtUiL4llWAl89BKzvKuJv0HuO9QghynofP0sbq7UOrjX2VI1UzA==/",
+    linkLabel: "Course Link",
+  },
+  {
+    id: "csir-iitr-internship",
+    title: "CSIR–IITR Summer Research Internship (2026)",
     detail:
       'Completed summer research internship under Dr. S. Anbumani on "In Silico Screening and Molecular Validation Techniques of Potential Neurotoxic Compounds using Zebrafish (Danio rerio) Model".',
+    images: [],
+    href: "https://iitr.res.in/En/StaffDetail.aspx?id=142",
+    linkLabel: "CSIR–IITR Supervisor",
   },
   {
+    id: "acai-poster-2026",
     title: "Model & Poster Presentation — ACAI (March 2026)",
     detail:
       'Presented "A Unified Full-Stack Ecosystem for Academic Automation and LLM-Driven Student Support" at Amity Centre for Artificial Intelligence (ACAI).',
+    images: [],
+    href: "https://www.amity.edu/noida/acai/gallery.aspx",
+    linkLabel: "ACAI Gallery",
   },
   {
-    title: "IBRO-APRC 5-Day Workshop Volunteer (Nov 2025)",
-    detail:
-      "Volunteered and contributed to the 5-day International Brain Research Organization (IBRO)-APRC workshop organized by AINN, Amity University.",
-  },
-  {
-    title: "17th Annual IANR & 7th SRS Conference (Oct 2025)",
-    detail:
-      'Attended the joint International Association of Neurorestoratology & Society of Regenerative Sciences conference ("From Innovation to Intervention") in New Delhi, including Youth Forum & Pediatric Neurorestoratology sessions.',
-  },
-  {
+    id: "iit-delhi-crispr-2026",
     title: "CRISPR & Gene Editing Workshop — IIT Delhi (Mar 2026)",
     detail:
       "Completed hands-on workshop on CRISPR and genome editing technologies at IIT Delhi.",
+    images: [],
   },
   {
-    title: "Brain Modeling Workshop — Neurogati, IIT Madras (Dec 2026)",
-    detail:
-      "Attended computational brain modeling workshop organized by Neurogati (IIT Madras).",
-  },
-  {
+    id: "acai-ai-science-2026",
     title: "AI for Science & Social Good — ACAI (Jan 2026)",
     detail:
       "Participated in the 2-day India-AI Impact Summit 2026 pre-summit workshop organized by Amity Centre for Artificial Intelligence.",
+    images: [],
+    href: "https://www.amity.edu/noida/acai/gallery.aspx",
+    linkLabel: "ACAI Gallery",
   },
   {
-    title: "Hybrid CNN–Transformer–Graph Workshop — Think(AI) (Nov 2026)",
+    id: "neurogati-iitm-2026",
+    title: "Brain Modeling Workshop — Neurogati, IIT Madras (Dec 2025)",
+    detail:
+      "Attended computational brain modeling workshop organized by Neurogati (IIT Madras).",
+    images: [],
+    href: "https://www.linkedin.com/company/neurogati/posts/?feedView=all",
+    linkLabel: "Neurogati",
+  },
+  {
+    id: "think-ai-2026",
+    title: "Hybrid CNN–Transformer–Graph Workshop — Think(AI) (Nov 2025)",
     detail:
       "1-day hands-on workshop on hybrid architectures for Alzheimer's & breast cancer detection and agentic multi-agent systems.",
+    images: [],
   },
   {
-    title: "Molecular Docking & MD Simulation Certification",
+    id: "ibro-aprc-2025",
+    title: "IBRO-APRC 5-Day Workshop Volunteer (Nov 2025)",
     detail:
-      "Completed specialized bioinformatics training on molecular docking and molecular dynamics simulation on Udemy.",
+      "Volunteered and contributed to the 5-day International Brain Research Organization (IBRO)-APRC workshop organized by AINN, Amity University.",
+    images: [],
+    href: "https://www.helpbiotech.co.in/2025/07/aprc-workshop-on-neuro-pharmaco.html",
+    linkLabel: "Workshop Notice",
+  },
+  {
+    id: "ianr-srs-2025",
+    title: "17th Annual IANR & 7th SRS Conference (Oct 2025)",
+    detail:
+      'Attended the joint International Association of Neurorestoratology & Society of Regenerative Sciences conference ("From Innovation to Intervention") in New Delhi, including Youth Forum & Pediatric Neurorestoratology sessions.',
+    images: [],
+    href: "https://businessnewsmatrix.com/news/17th-ianr-and-7th-srs-annual-conferences-kick-off-in-delhi-focus-on-integrating-cellular-therapies-in-national-health-programs",
+    linkLabel: "Conference Coverage",
   },
 ];
 
@@ -250,9 +310,70 @@ const SectionHeading = ({
   </div>
 );
 
+const isDev = import.meta.env.DEV;
+
 const Index = () => {
   const [imgError, setImgError] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [managePhotos, setManagePhotos] = useState(false);
+  const [savedPhotos, setSavedPhotos] = useState<Record<string, string[]>>(
+    achievementImagesManifest as Record<string, string[]>
+  );
+  const [uploadingId, setUploadingId] = useState<string | null>(null);
+  const [galleryState, setGalleryState] = useState<{
+    title: string;
+    images: string[];
+    index: number;
+  } | null>(null);
+
+  const handleUploadPhotos = async (
+    achievementId: string,
+    files: FileList | null
+  ) => {
+    if (!files || files.length === 0) return;
+    setUploadingId(achievementId);
+    try {
+      for (const file of Array.from(files)) {
+        const dataUrl = await new Promise<string>((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result ?? ""));
+          reader.readAsDataURL(file);
+        });
+        if (!dataUrl) continue;
+        const res = await fetch("/__upload-achievement-image", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            achievementId,
+            fileName: file.name,
+            dataUrl,
+          }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.manifest) {
+            setSavedPhotos(data.manifest);
+          }
+        }
+      }
+    } finally {
+      setUploadingId(null);
+    }
+  };
+
+  const handleClearPhotos = async (achievementId: string) => {
+    const res = await fetch("/__clear-achievement-images", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ achievementId }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.manifest) {
+        setSavedPhotos(data.manifest);
+      }
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#111111] selection:bg-[#E8F0EC] selection:text-[#174D3A]">
@@ -367,24 +488,85 @@ const Index = () => {
         )}
       </header>
 
-      <main className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
-        {/* Hero */}
-        <section
-          id="home"
-          className="flex flex-col-reverse items-start justify-between gap-10 py-14 sm:py-20 md:flex-row md:items-center"
-        >
-          <div className="max-w-[740px]">
-            <p className="text-[11px] font-semibold tracking-[0.14em] text-[#174D3A] uppercase">
-              NEUROSCIENCE · RESEARCH · COMPUTATIONAL BIOLOGY
-            </p>
-            <h1 className="mt-3 text-[36px] font-bold leading-[1.1] tracking-[-0.03em] text-[#111111] sm:text-[46px]">
-              Sagar Yadav
-            </h1>
-            <p className="mt-3 text-[18px] font-medium leading-[1.45] tracking-[-0.01em] text-[#111111] sm:text-[20px]">
+      {/* Full-bleed Hero with AINN Neuron Wall Background */}
+      <section
+        id="home"
+        className="relative flex min-h-[calc(100vh-4rem)] items-end overflow-hidden border-b border-[#E5E2DC] bg-[#0C100F] md:items-center"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-top"
+          style={{ backgroundImage: "url('/images/hero-bg.jpg')" }}
+        />
+        {/* Feathered optical blur on right text zone only */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 backdrop-blur-[7px]"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(270deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 38%, rgba(0,0,0,0) 64%)",
+            maskImage:
+              "linear-gradient(270deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 38%, rgba(0,0,0,0) 64%)",
+          }}
+        />
+        {/* Multi-stop directional editorial scrim on right side */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(270deg, rgba(10,14,13,0.92) 0%, rgba(10,14,13,0.78) 38%, rgba(10,14,13,0.22) 64%, rgba(10,14,13,0.04) 100%)",
+          }}
+        />
+
+        <div className="relative mx-auto flex w-full max-w-[1280px] flex-col items-center justify-between gap-10 px-6 py-10 sm:px-10 md:flex-row md:items-center md:py-12 lg:px-12">
+          <div className="flex shrink-0 flex-col items-center self-center">
+            <div className="flex h-56 w-56 items-center justify-center overflow-hidden rounded-full border-4 border-white/90 bg-white shadow-xl sm:h-[272px] sm:w-[272px]">
+              {!imgError ? (
+                <img
+                  src="/headshot.jpg"
+                  alt="Sagar Yadav"
+                  width={272}
+                  height={272}
+                  onError={() => setImgError(true)}
+                  className="h-full w-full object-cover object-top"
+                />
+              ) : (
+                <span
+                  aria-label="Sagar Yadav initials"
+                  className="flex h-full w-full items-center justify-center bg-[#E8F0EC] text-5xl font-semibold tracking-tight text-[#174D3A]"
+                >
+                  SY
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="max-w-[560px] text-left md:ml-auto">
+            <div className="flex flex-wrap items-center gap-4">
+              <h1 className="text-[40px] font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-[52px]">
+                Sagar Yadav
+              </h1>
+              <div
+                className="flex items-center -space-x-2"
+                aria-label="Affiliated institutions"
+              >
+                {AFFILIATIONS.map((inst) => (
+                  <img
+                    key={inst.name}
+                    src={inst.src}
+                    alt={inst.name}
+                    title={inst.name}
+                    className="h-10 w-10 object-contain drop-shadow-[0_1px_5px_rgba(255,255,255,0.35)] transition-transform duration-200 hover:z-10 hover:scale-110 sm:h-11 sm:w-11"
+                  />
+                ))}
+              </div>
+            </div>
+            <p className="mt-3 text-[18px] font-medium leading-[1.45] tracking-[-0.01em] text-white sm:text-[21px]">
               Exploring the intersection of neuroscience, biology and artificial
               intelligence.
             </p>
-            <p className="mt-3.5 text-[15px] leading-[1.65] text-[#555555]">
+            <p className="mt-3.5 text-[15.5px] leading-[1.7] text-[#E5E7EB]">
               Neuroscience undergraduate at Amity University, Noida, working
               across wet-lab Zebrafish (<em>Danio rerio</em>) neurobehavioral
               models, computational structural biology, and open-source
@@ -392,51 +574,34 @@ const Index = () => {
               neurodevelopmental disorders and building browser-native drug
               discovery tools.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-6">
               <a
                 href="#research"
-                className="inline-flex h-10 items-center justify-center rounded-lg bg-[#111111] px-5 text-sm font-medium text-white transition-colors hover:bg-[#174D3A]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:text-[#A7F3D0] hover:decoration-[#A7F3D0]"
               >
-                View my research
+                <span>View my research</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
-                href="mailto:sagaryadav1062@gmail.com?subject=CV%20Request%20-%20Sagar%20Yadav"
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#E5E2DC] bg-white px-4 text-sm font-medium text-[#111111] transition-colors hover:border-[#111111]"
+                href="/Sagar-Yadav-CV.pdf"
+                download="Sagar-Yadav-CV.pdf"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-white/95 underline decoration-white/40 underline-offset-4 transition-colors hover:text-[#A7F3D0] hover:decoration-[#A7F3D0]"
               >
-                <Download className="h-4 w-4 text-[#174D3A]" />
+                <Download className="h-4 w-4 text-[#A7F3D0]" aria-hidden="true" />
                 <span>Download CV</span>
               </a>
               <a
                 href="#contact"
-                className="inline-flex h-10 items-center justify-center rounded-lg border border-[#E5E2DC] bg-white px-4 text-sm font-medium text-[#111111] transition-colors hover:border-[#111111]"
+                className="inline-flex items-center text-sm font-medium text-white/95 underline decoration-white/40 underline-offset-4 transition-colors hover:text-[#A7F3D0] hover:decoration-[#A7F3D0]"
               >
                 Contact me
               </a>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="flex flex-col items-center self-center md:self-auto">
-            <div className="flex h-44 w-44 items-center justify-center overflow-hidden rounded-full border border-[#E5E2DC] bg-white shadow-sm sm:h-[208px] sm:w-[208px]">
-              {!imgError ? (
-                <img
-                  src="/headshot.jpg"
-                  alt="Sagar Yadav"
-                  width={208}
-                  height={208}
-                  onError={() => setImgError(true)}
-                  className="h-full w-full object-cover object-top"
-                />
-              ) : (
-                <span
-                  aria-label="Sagar Yadav initials"
-                  className="flex h-full w-full items-center justify-center bg-[#E8F0EC] text-4xl font-semibold tracking-tight text-[#174D3A]"
-                >
-                  SY
-                </span>
-              )}
-            </div>
-          </div>
-        </section>
+      <main className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
 
         {/* 01 — ABOUT ME */}
         <section
@@ -486,9 +651,13 @@ const Index = () => {
                 className="rounded-xl border border-[#E5E2DC] bg-white p-5"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E8F0EC] text-[#174D3A]">
-                    <GraduationCap className="h-4 w-4" aria-hidden="true" />
-                  </span>
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E5E2DC] bg-white p-1">
+                    <img
+                      src={edu.logo}
+                      alt={edu.logoAlt}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
                   <span className="rounded-full border border-[#E5E2DC] bg-[#FAF9F6] px-2.5 py-0.5 text-[11px] font-medium text-[#174D3A]">
                     {edu.period}
                   </span>
@@ -711,33 +880,145 @@ const Index = () => {
           aria-labelledby="achievements-heading"
           className="scroll-mt-20 border-t border-[#E5E2DC] py-12"
         >
-          <SectionHeading
-            num="07"
-            title="Achievements & Activities"
-            id="achievements-heading"
-          />
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
-            {ACHIEVEMENTS.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-xl border border-[#E5E2DC] bg-white p-4"
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-baseline gap-3">
+              <span className="font-mono text-xs font-semibold tracking-wider text-[#174D3A]">
+                07
+              </span>
+              <span className="text-[#CFCBC2]" aria-hidden="true">
+                —
+              </span>
+              <h2
+                id="achievements-heading"
+                className="text-[15px] font-bold tracking-[0.06em] text-[#111111] uppercase"
               >
-                <div className="flex items-start gap-2.5">
-                  <Award
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#174D3A]"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <h3 className="text-[13.5px] font-semibold text-[#111111]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-[12.5px] leading-[1.55] text-[#555555]">
-                      {item.detail}
-                    </p>
+                Achievements &amp; Activities
+              </h2>
+            </div>
+
+            {isDev && (
+              <button
+                type="button"
+                onClick={() => setManagePhotos((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                  managePhotos
+                    ? "border-[#174D3A] bg-[#E8F0EC] text-[#174D3A]"
+                    : "border-[#E5E2DC] bg-white text-[#555555] hover:border-[#111111] hover:text-[#111111]"
+                }`}
+              >
+                <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{managePhotos ? "Done Uploading" : "Add Certificates / Photos"}</span>
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+            {ACHIEVEMENTS.map((item) => {
+              const allImages = [
+                ...item.images,
+                ...(savedPhotos[item.id] ?? []),
+              ];
+              const hasImages = allImages.length > 0;
+              return (
+                <div
+                  key={item.id}
+                  className="flex items-stretch justify-between gap-3 rounded-xl border border-[#E5E2DC] bg-white p-4"
+                >
+                  <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                    <Award
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#174D3A]"
+                      aria-hidden="true"
+                    />
+                    <div className="min-w-0">
+                      <h3 className="text-[13.5px] font-semibold text-[#111111]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-[12.5px] leading-[1.55] text-[#555555]">
+                        {item.detail}
+                      </p>
+                      {item.href && (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 inline-flex items-center gap-1 text-[12px] font-semibold text-[#174D3A] transition-colors hover:text-[#111111]"
+                        >
+                          <span>{item.linkLabel ?? "View Reference"}</span>
+                          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
                   </div>
+
+                  {(hasImages || managePhotos) && (
+                    <div className="flex w-24 shrink-0 flex-col items-end justify-between gap-1.5 sm:w-28">
+                      {hasImages && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setGalleryState({
+                              title: item.title,
+                              images: allImages,
+                              index: 0,
+                            })
+                          }
+                          className="group relative h-20 w-full overflow-hidden rounded-lg border border-[#E5E2DC] bg-[#F4F2ED]"
+                          aria-label={`Open ${item.title} gallery (${allImages.length} images)`}
+                        >
+                          <img
+                            src={allImages[0]}
+                            alt={`${item.title} certificate`}
+                            className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                          />
+                          {allImages.length > 1 && (
+                            <span className="absolute right-1 bottom-1 inline-flex items-center gap-0.5 rounded bg-[#111111]/80 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                              <Images className="h-2.5 w-2.5" />
+                              {allImages.length}
+                            </span>
+                          )}
+                        </button>
+                      )}
+
+                      {isDev && managePhotos && (
+                        <div className="flex w-full items-center justify-end gap-1">
+                          <label className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-md border border-dashed border-[#174D3A]/40 bg-[#E8F0EC]/60 px-2 py-1 text-[11px] font-medium text-[#174D3A] hover:bg-[#E8F0EC]">
+                            <Upload className="h-3 w-3" />
+                            <span>
+                              {uploadingId === item.id
+                                ? "Saving..."
+                                : hasImages
+                                  ? "+ More"
+                                  : "Upload"}
+                            </span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              multiple
+                              className="sr-only"
+                              onChange={(e) => {
+                                handleUploadPhotos(item.id, e.target.files);
+                                e.target.value = "";
+                              }}
+                            />
+                          </label>
+                          {(savedPhotos[item.id]?.length ?? 0) > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => handleClearPhotos(item.id)}
+                              className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[#E5E2DC] bg-white text-[#555555] hover:border-red-300 hover:text-red-600"
+                              aria-label={`Clear uploaded photos for ${item.title}`}
+                              title="Clear uploaded photos"
+                            >
+                              <Trash2 className="h-3 w-3" />
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
@@ -838,6 +1119,18 @@ const Index = () => {
           <span>webwithsagar.in</span>
         </div>
       </footer>
+
+      {galleryState && (
+        <AchievementGallery
+          title={galleryState.title}
+          images={galleryState.images}
+          currentIndex={galleryState.index}
+          onClose={() => setGalleryState(null)}
+          onChangeIndex={(index) =>
+            setGalleryState((prev) => (prev ? { ...prev, index } : null))
+          }
+        />
+      )}
     </div>
   );
 };
