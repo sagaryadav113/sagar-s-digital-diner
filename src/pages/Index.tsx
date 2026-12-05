@@ -258,7 +258,7 @@ const Index = () => {
     <div className="min-h-screen bg-[#FAF9F6] text-[#111111] selection:bg-[#E8F0EC] selection:text-[#174D3A]">
       {/* Sticky Top Navbar */}
       <header className="sticky top-0 z-50 border-b border-[#E5E2DC] bg-[#FAF9F6]/90 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-[960px] items-center justify-between px-6">
+        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-6 sm:px-10 lg:px-12">
           <a
             href="#home"
             className="text-sm font-bold tracking-[0.08em] text-[#111111] uppercase"
@@ -367,13 +367,13 @@ const Index = () => {
         )}
       </header>
 
-      <main className="mx-auto max-w-[960px] px-6">
+      <main className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
         {/* Hero */}
         <section
           id="home"
           className="flex flex-col-reverse items-start justify-between gap-10 py-14 sm:py-20 md:flex-row md:items-center"
         >
-          <div className="max-w-[590px]">
+          <div className="max-w-[740px]">
             <p className="text-[11px] font-semibold tracking-[0.14em] text-[#174D3A] uppercase">
               NEUROSCIENCE · RESEARCH · COMPUTATIONAL BIOLOGY
             </p>
@@ -442,7 +442,7 @@ const Index = () => {
         <section
           id="about"
           aria-labelledby="about-heading"
-          className="border-t border-[#E5E2DC] py-12"
+          className="scroll-mt-20 border-t border-[#E5E2DC] py-12"
         >
           <SectionHeading num="01" title="About Me" id="about-heading" />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -476,7 +476,7 @@ const Index = () => {
         <section
           id="education"
           aria-labelledby="education-heading"
-          className="border-t border-[#E5E2DC] py-12"
+          className="scroll-mt-20 border-t border-[#E5E2DC] py-12"
         >
           <SectionHeading num="02" title="Education" id="education-heading" />
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -509,7 +509,7 @@ const Index = () => {
         <section
           id="research"
           aria-labelledby="research-heading"
-          className="border-t border-[#E5E2DC] py-12"
+          className="scroll-mt-20 border-t border-[#E5E2DC] py-12"
         >
           <SectionHeading
             num="03"
@@ -588,7 +588,7 @@ const Index = () => {
         <section
           id="experience"
           aria-labelledby="experience-heading"
-          className="border-t border-[#E5E2DC] py-12"
+          className="scroll-mt-20 border-t border-[#E5E2DC] py-12"
         >
           <SectionHeading num="04" title="Experience" id="experience-heading" />
           <ol className="relative space-y-6 border-l border-[#E5E2DC] pl-5">
@@ -625,7 +625,7 @@ const Index = () => {
         <section
           id="skills"
           aria-labelledby="skills-heading"
-          className="border-t border-[#E5E2DC] py-12"
+          className="scroll-mt-20 border-t border-[#E5E2DC] py-12"
         >
           <SectionHeading
             num="05"
@@ -668,7 +668,7 @@ const Index = () => {
         <section
           id="publications"
           aria-labelledby="publications-heading"
-          className="border-t border-[#E5E2DC] py-12"
+          className="scroll-mt-20 border-t border-[#E5E2DC] py-12"
         >
           <SectionHeading
             num="06"
@@ -709,14 +709,14 @@ const Index = () => {
         <section
           id="achievements"
           aria-labelledby="achievements-heading"
-          className="border-t border-[#E5E2DC] py-12"
+          className="scroll-mt-20 border-t border-[#E5E2DC] py-12"
         >
           <SectionHeading
             num="07"
             title="Achievements & Activities"
             id="achievements-heading"
           />
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
             {ACHIEVEMENTS.map((item) => (
               <div
                 key={item.title}
@@ -745,7 +745,7 @@ const Index = () => {
         <section
           id="contact"
           aria-labelledby="contact-heading"
-          className="border-t border-[#E5E2DC] py-12"
+          className="scroll-mt-20 border-t border-[#E5E2DC] py-12"
         >
           <SectionHeading num="08" title="Contact" id="contact-heading" />
           <div className="grid grid-cols-1 gap-6 rounded-xl border border-[#E5E2DC] bg-white p-6 md:grid-cols-2 md:items-center">
@@ -833,7 +833,7 @@ const Index = () => {
 
       {/* Footer */}
       <footer className="border-t border-[#E5E2DC]">
-        <div className="mx-auto flex max-w-[960px] flex-col items-center justify-between gap-2 px-6 py-6 text-[13px] text-[#555555] sm:flex-row">
+        <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-2 px-6 py-6 text-[13px] text-[#555555] sm:flex-row sm:px-10 lg:px-12">
           <span>© 2026 Sagar Yadav</span>
           <span>webwithsagar.in</span>
         </div>
