@@ -18,6 +18,9 @@ import {
   X,
 } from "lucide-react";
 import { AchievementGallery } from "@/components/AchievementGallery";
+import { HeroBackgroundArt } from "@/components/HeroBackgroundArt";
+import { Reveal } from "@/components/Reveal";
+import { SkillLogo } from "@/components/SkillLogos";
 import achievementImagesManifest from "@/data/achievementImages.json";
 
 const AFFILIATIONS = [
@@ -493,6 +496,7 @@ const Index = () => {
         id="home"
         className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden border-b border-[#E5E2DC] bg-[#F2EAE0]"
       >
+        <HeroBackgroundArt />
         <div className="relative mx-auto flex w-full max-w-[1280px] flex-col items-center justify-between gap-10 px-6 py-10 sm:px-10 md:flex-row md:items-center md:py-12 lg:px-12">
           <div className="flex shrink-0 flex-col items-center self-center">
             <div className="flex h-56 w-56 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-white shadow-md sm:h-[272px] sm:w-[272px]">
@@ -522,7 +526,7 @@ const Index = () => {
                 Sagar Yadav
               </h1>
               <div
-                className="flex items-center -space-x-2"
+                className="flex items-center -space-x-1.5"
                 aria-label="Affiliated institutions"
               >
                 {AFFILIATIONS.map((inst) => (
@@ -531,7 +535,7 @@ const Index = () => {
                     src={inst.src}
                     alt={inst.name}
                     title={inst.name}
-                    className="h-10 w-10 object-contain drop-shadow-sm transition-transform duration-200 hover:z-10 hover:scale-110 sm:h-11 sm:w-11"
+                    className="h-7 w-7 object-contain drop-shadow-sm transition-transform duration-200 hover:z-10 hover:scale-110 sm:h-8 sm:w-8"
                   />
                 ))}
               </div>
@@ -584,7 +588,8 @@ const Index = () => {
           className="scroll-mt-20 border-t border-[#E5E2DC] py-12"
         >
           <SectionHeading num="01" title="About Me" id="about-heading" />
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <Reveal>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <p className="text-[15px] leading-[1.7] text-[#555555] md:col-span-2">
               I am an undergraduate neuroscience researcher at the Amity
               Institute of Neuropsychology &amp; Neurosciences (AINN), Amity
@@ -609,6 +614,7 @@ const Index = () => {
               </ul>
             </div>
           </div>
+          </Reveal>
         </section>
 
         {/* 02 — EDUCATION */}
@@ -618,7 +624,8 @@ const Index = () => {
           className="scroll-mt-20 border-t border-[#E5E2DC] py-12"
         >
           <SectionHeading num="02" title="Education" id="education-heading" />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Reveal>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {EDUCATION.map((edu) => (
               <div
                 key={edu.institution}
@@ -646,6 +653,7 @@ const Index = () => {
               </div>
             ))}
           </div>
+          </Reveal>
         </section>
 
         {/* 03 — RESEARCH & PROJECTS */}
@@ -659,7 +667,8 @@ const Index = () => {
             title="Research & Projects"
             id="research-heading"
           />
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <Reveal>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {RESEARCH_PROJECTS.map((project) => {
               const Diagram = project.Diagram;
               return (
@@ -725,6 +734,7 @@ const Index = () => {
               );
             })}
           </div>
+          </Reveal>
         </section>
 
         {/* 04 — EXPERIENCE */}
@@ -734,7 +744,8 @@ const Index = () => {
           className="scroll-mt-20 border-t border-[#E5E2DC] py-12"
         >
           <SectionHeading num="04" title="Experience" id="experience-heading" />
-          <ol className="relative space-y-6 border-l border-[#E5E2DC] pl-5">
+          <Reveal>
+            <ol className="relative space-y-6 border-l border-[#E5E2DC] pl-5">
             {EXPERIENCE.map((item) => (
               <li key={item.role} className="relative">
                 <span
@@ -762,6 +773,7 @@ const Index = () => {
               </li>
             ))}
           </ol>
+          </Reveal>
         </section>
 
         {/* 05 — SKILLS & TECHNOLOGIES */}
@@ -775,7 +787,8 @@ const Index = () => {
             title="Skills & Technologies"
             id="skills-heading"
           />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <Reveal>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {SKILL_GROUPS.map((group) => {
               const Icon = group.Icon;
               return (
@@ -795,9 +808,10 @@ const Index = () => {
                     {group.items.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-md border border-[#E5E2DC] bg-[#FAF9F6] px-2.5 py-1 text-[12px] font-medium text-[#111111]"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E2DC] bg-[#FAF9F6] px-2.5 py-1 text-[12px] font-medium text-[#111111]"
                       >
-                        {skill}
+                        <SkillLogo name={skill} />
+                        <span>{skill}</span>
                       </span>
                     ))}
                   </div>
@@ -805,6 +819,7 @@ const Index = () => {
               );
             })}
           </div>
+          </Reveal>
         </section>
 
         {/* 06 — PUBLICATIONS & PRESENTATIONS */}
@@ -818,7 +833,8 @@ const Index = () => {
             title="Publications & Presentations"
             id="publications-heading"
           />
-          <div className="space-y-3.5">
+          <Reveal>
+            <div className="space-y-3.5">
             {PUBLICATIONS.map((pub) => (
               <div
                 key={pub.title}
@@ -846,6 +862,7 @@ const Index = () => {
               </div>
             ))}
           </div>
+          </Reveal>
         </section>
 
         {/* 07 — ACHIEVEMENTS & ACTIVITIES */}
@@ -886,7 +903,8 @@ const Index = () => {
             )}
           </div>
 
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+          <Reveal>
+            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
             {ACHIEVEMENTS.map((item) => {
               const allImages = [
                 ...item.images,
@@ -994,6 +1012,7 @@ const Index = () => {
               );
             })}
           </div>
+          </Reveal>
         </section>
 
         {/* 08 — CONTACT */}
@@ -1003,7 +1022,8 @@ const Index = () => {
           className="scroll-mt-20 border-t border-[#E5E2DC] py-12"
         >
           <SectionHeading num="08" title="Contact" id="contact-heading" />
-          <div className="grid grid-cols-1 gap-6 rounded-xl border border-[#E5E2DC] bg-white p-6 md:grid-cols-2 md:items-center">
+          <Reveal>
+            <div className="grid grid-cols-1 gap-6 rounded-xl border border-[#E5E2DC] bg-white p-6 md:grid-cols-2 md:items-center">
             <div>
               <h3 className="text-[20px] font-semibold leading-snug tracking-[-0.015em] text-[#111111]">
                 Let&apos;s collaborate on neuroscience, bioinformatics, or open
@@ -1083,6 +1103,7 @@ const Index = () => {
               </div>
             </div>
           </div>
+          </Reveal>
         </section>
       </main>
 
