@@ -94,72 +94,62 @@ export function SkillLogo({ name }: { name: string }) {
     /* In-Silico & Bioinformatics */
     case "AutoDock Vina":
       return (
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
-          <path
-            d="M5 15a7 7 0 0 1 14 0"
-            stroke="#174D3A"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-          />
-          <polygon points="12,5 15,8 12,11 9,8" fill="#10B981" />
-          <circle cx="12" cy="16" r="2.2" fill="#174D3A" />
-        </svg>
+        <img
+          src="/images/skills/vina.png"
+          alt=""
+          className="h-3.5 w-3.5 shrink-0 object-contain"
+          aria-hidden="true"
+        />
       );
 
     case "H-DOCK":
       return (
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
-          <circle cx="9" cy="12" r="4.5" fill="#174D3A" fillOpacity="0.18" stroke="#174D3A" strokeWidth="1.5" />
-          <circle cx="15" cy="12" r="4.5" fill="#0284C7" fillOpacity="0.18" stroke="#0284C7" strokeWidth="1.5" />
-        </svg>
+        <img
+          src="/images/skills/hdock.png"
+          alt=""
+          className="h-3.5 w-3.5 shrink-0 object-contain"
+          aria-hidden="true"
+        />
       );
 
     case "GROMACS (MD Simulation)":
       return (
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
-          <ellipse cx="12" cy="12" rx="8.5" ry="3.5" transform="rotate(35 12 12)" stroke="#174D3A" strokeWidth="1.4" />
-          <ellipse cx="12" cy="12" rx="8.5" ry="3.5" transform="rotate(-35 12 12)" stroke="#0284C7" strokeWidth="1.4" />
-          <circle cx="12" cy="12" r="2" fill="#174D3A" />
-        </svg>
+        <img
+          src="/images/skills/gromacs.png"
+          alt=""
+          className="h-3.5 w-3.5 shrink-0 object-contain"
+          aria-hidden="true"
+        />
       );
 
     case "PyMOL & 3Dmol.js":
       return (
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
-          <polygon
-            points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"
-            stroke="#174D3A"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
-          <path d="M12 12v9M12 12l8-4.5M12 12L4 7.5" stroke="#10B981" strokeWidth="1.4" />
-        </svg>
+        <img
+          src="/images/skills/pymol.png"
+          alt=""
+          className="h-3.5 w-3.5 shrink-0 object-contain"
+          aria-hidden="true"
+        />
       );
 
     case "AlphaFold":
       return (
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
-          <path
-            d="M4.5 17c2.5-7 5-10 7.5-4s5-3 7.5-7"
-            stroke="#0284C7"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <circle cx="12" cy="13" r="2" fill="#174D3A" />
-        </svg>
+        <img
+          src="/images/skills/alphafold.png"
+          alt=""
+          className="h-3.5 w-3.5 shrink-0 object-contain"
+          aria-hidden="true"
+        />
       );
 
     case "OpenBabel & SwissADME":
       return (
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
-          <polygon
-            points="12,4 18.5,7.8 18.5,15.5 12,19.3 5.5,15.5 5.5,7.8"
-            stroke="#174D3A"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
-          <circle cx="12" cy="11.6" r="3" stroke="#10B981" strokeWidth="1.4" />
-        </svg>
+        <img
+          src="/images/skills/swissadme.png"
+          alt=""
+          className="h-3.5 w-3.5 shrink-0 object-contain"
+          aria-hidden="true"
+        />
       );
 
     case "Cytoscape":
@@ -174,15 +164,12 @@ export function SkillLogo({ name }: { name: string }) {
 
     case "catRAPIDomics":
       return (
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
-          <path
-            d="M4 15c2.5-6 4.5-6 7 0s4.5-6 9-6"
-            stroke="#7C3AED"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-          />
-          <circle cx="11" cy="15" r="1.6" fill="#174D3A" />
-        </svg>
+        <img
+          src="/images/skills/catrapid.png"
+          alt=""
+          className="h-3.5 w-3.5 shrink-0 object-contain"
+          aria-hidden="true"
+        />
       );
 
     case "RNAcomposer & RNAfold":
@@ -200,11 +187,12 @@ export function SkillLogo({ name }: { name: string }) {
 
     case "Clustal Omega":
       return (
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
-          <path d="M4 7h6M12 7h8" stroke="#174D3A" strokeWidth="2" strokeLinecap="round" />
-          <path d="M4 12h10M16 12h4" stroke="#0284C7" strokeWidth="2" strokeLinecap="round" />
-          <path d="M4 17h4M10 17h10" stroke="#EA580C" strokeWidth="2" strokeLinecap="round" />
-        </svg>
+        <img
+          src="/images/skills/clustal.png"
+          alt=""
+          className="h-3.5 w-3.5 shrink-0 object-contain"
+          aria-hidden="true"
+        />
       );
 
     /* Programming, AI & Infra */
