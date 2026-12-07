@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   Award,
@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { AchievementGallery } from "@/components/AchievementGallery";
 import { HeroBackgroundArt } from "@/components/HeroBackgroundArt";
+import { MobileCVView } from "@/components/MobileCVView";
 import { Reveal } from "@/components/Reveal";
 import { SkillLogo } from "@/components/SkillLogos";
 import achievementImagesManifest from "@/data/achievementImages.json";
@@ -318,7 +319,17 @@ const isDev = import.meta.env.DEV;
 const Index = () => {
   const [imgError, setImgError] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [cvOpen, setCvOpen] = useState(false);
   const [managePhotos, setManagePhotos] = useState(false);
+
+  useEffect(() => {
+    if (!cvOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setCvOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [cvOpen]);
   const [savedPhotos, setSavedPhotos] = useState<Record<string, string[]>>(
     achievementImagesManifest as Record<string, string[]>
   );
@@ -385,9 +396,14 @@ const Index = () => {
         <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-6 sm:px-10 lg:px-12">
           <a
             href="#home"
-            className="text-sm font-bold tracking-[0.08em] text-[#111111] uppercase"
+            className="inline-flex items-center gap-2.5 text-sm font-bold tracking-[0.08em] text-[#111111] uppercase"
           >
-            SAGAR YADAV
+            <img
+              src="/images/sagar-logo.png"
+              alt="Sagar logo"
+              className="h-6 w-auto object-contain"
+            />
+            <span>SAGAR YADAV</span>
           </a>
 
           <nav
@@ -497,9 +513,17 @@ const Index = () => {
         className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden border-b border-[#E5E2DC] bg-[#F2EAE0]"
       >
         <HeroBackgroundArt />
-        <div className="relative mx-auto flex w-full max-w-[1280px] flex-col items-center justify-between gap-10 px-6 py-10 sm:px-10 md:flex-row md:items-center md:py-12 lg:px-12">
-          <div className="flex shrink-0 flex-col items-center self-center">
-            <div className="flex h-56 w-56 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-white shadow-md sm:h-[272px] sm:w-[272px]">
+        <div className="relative mx-auto flex w-full max-w-[1280px] flex-col items-center gap-8 px-6 py-12 sm:px-10 md:block md:h-[540px] lg:px-12">
+          {/* Headshot — GPU transform only (zero layout snap) */}
+          <div
+            style={{ transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)" }}
+            className={`flex shrink-0 flex-col items-center transition-transform duration-700 will-change-transform md:origin-top-left md:absolute md:top-1/2 md:left-10 lg:left-12 ${
+              cvOpen
+                ? "scale-75 md:-translate-y-[235px] md:scale-[0.44]"
+                : "scale-100 md:-translate-y-1/2 md:scale-100"
+            }`}
+          >
+            <div className="flex h-52 w-52 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-white shadow-md sm:h-[272px] sm:w-[272px]">
               {!imgError ? (
                 <img
                   src="/headshot.jpg"
@@ -520,7 +544,15 @@ const Index = () => {
             </div>
           </div>
 
-          <div className="max-w-[560px] text-left md:ml-auto">
+          {/* Intro Text — GPU transform only (glides smoothly below headshot) */}
+          <div
+            style={{ transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)" }}
+            className={`w-full max-w-[540px] text-left transition-transform duration-700 will-change-transform md:origin-top-left md:absolute md:top-1/2 md:left-0 ${
+              cvOpen
+                ? "md:translate-x-10 md:-translate-y-[95px] md:scale-[0.9] lg:translate-x-12"
+                : "md:translate-x-[calc(min(100vw,1280px)-580px)] md:-translate-y-1/2 md:scale-100 lg:translate-x-[calc(min(100vw,1280px)-588px)]"
+            }`}
+          >
             <div className="flex flex-wrap items-center gap-4">
               <h1 className="text-[40px] font-bold leading-[1.08] tracking-[-0.03em] text-[#111111] sm:text-[52px]">
                 Sagar Yadav
@@ -555,21 +587,23 @@ const Index = () => {
             <div className="mt-7 flex flex-wrap items-center gap-6">
               <a
                 href="#research"
+                onClick={() => setCvOpen(false)}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111111] underline decoration-[#111111]/30 underline-offset-4 transition-colors hover:text-[#174D3A] hover:decoration-[#174D3A]"
               >
                 <span>View my research</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <a
-                href="/Sagar-Yadav-CV.pdf"
-                download="Sagar-Yadav-CV.pdf"
+              <button
+                type="button"
+                onClick={() => setCvOpen((prev) => !prev)}
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-[#111111] underline decoration-[#111111]/30 underline-offset-4 transition-colors hover:text-[#174D3A] hover:decoration-[#174D3A]"
               >
                 <Download className="h-4 w-4 text-[#174D3A]" aria-hidden="true" />
-                <span>Download CV</span>
-              </a>
+                <span>{cvOpen ? "Close CV" : "Download CV"}</span>
+              </button>
               <a
                 href="#contact"
+                onClick={() => setCvOpen(false)}
                 className="inline-flex items-center text-sm font-medium text-[#111111] underline decoration-[#111111]/30 underline-offset-4 transition-colors hover:text-[#174D3A] hover:decoration-[#174D3A]"
               >
                 Contact me
@@ -1114,6 +1148,49 @@ const Index = () => {
           <span>webwithsagar.in</span>
         </div>
       </footer>
+
+      {/* Borderless Slide-Over CV Viewer */}
+      <aside
+        aria-label="Curriculum Vitae Viewer"
+        aria-hidden={!cvOpen}
+        style={{ transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)" }}
+        className={`fixed top-16 right-0 bottom-0 z-40 w-full border-0 bg-white shadow-2xl transition-transform duration-700 will-change-transform md:w-[54vw] lg:w-[52vw] ${
+          cvOpen ? "translate-x-0" : "pointer-events-none translate-x-full"
+        }`}
+      >
+        <div className="absolute top-3 right-4 z-10 flex items-center gap-2 sm:right-5">
+          <a
+            href="/Sagar-Yadav-CV.pdf"
+            download="Sagar-Yadav-CV.pdf"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#111111]/85 px-3 text-xs font-medium text-white shadow-sm backdrop-blur-sm transition-colors hover:bg-[#174D3A]"
+            title="Download CV PDF"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Save PDF</span>
+          </a>
+          <button
+            type="button"
+            onClick={() => setCvOpen(false)}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#111111]/85 text-white shadow-sm backdrop-blur-sm transition-colors hover:bg-[#111111]"
+            aria-label="Close CV viewer"
+            title="Close (Esc)"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        {/* Crisp native-scrollable CV on smartphones */}
+        <div className="h-full w-full overflow-y-auto overscroll-contain md:hidden">
+          <MobileCVView />
+        </div>
+
+        {/* Full PDF viewer on tablet & desktop */}
+        <iframe
+          src="/Sagar-Yadav-CV.pdf#toolbar=0&navpanes=0"
+          title="Sagar Yadav — Curriculum Vitae"
+          className="hidden h-full w-full border-0 md:block"
+        />
+      </aside>
 
       {galleryState && (
         <AchievementGallery
