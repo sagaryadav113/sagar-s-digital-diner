@@ -1,5 +1,213 @@
 export function SkillLogo({ name }: { name: string }) {
   switch (name) {
+    /* Wet-Lab & Model Organisms */
+    case "Zebrafish (Danio rerio) Husbandry":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
+          <path
+            d="M3.5 12c2.8-3.2 7.2-3.2 10.5 0-3.3 3.2-7.7 3.2-10.5 0Z"
+            stroke="#174D3A"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M14 12l4.5-3.2-1.3 3.2 1.3 3.2L14 12Z"
+            fill="#174D3A"
+            fillOpacity="0.2"
+            stroke="#174D3A"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <circle cx="6.2" cy="11.4" r="0.9" fill="#174D3A" />
+          <path d="M8.5 10.7h3.5M8.5 13.3h3.5" stroke="#174D3A" strokeWidth="1.2" strokeLinecap="round" />
+        </svg>
+      );
+
+    case "Larval & ASD Behavioral Assays":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="3" stroke="#174D3A" strokeWidth="1.5" />
+          <path
+            d="M6.5 15.5c2-4.5 3.5-6.5 5.5-3.5s3.5 1.5 5.5-4"
+            stroke="#0EA5E9"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          <circle cx="6.5" cy="15.5" r="1.4" fill="#174D3A" />
+          <circle cx="17.5" cy="8" r="1.4" fill="#0EA5E9" />
+        </svg>
+      );
+
+    case "Non-Invasive Fin-Clipping":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
+          <circle cx="6.5" cy="7.5" r="2.3" stroke="#174D3A" strokeWidth="1.5" />
+          <circle cx="6.5" cy="16.5" r="2.3" stroke="#174D3A" strokeWidth="1.5" />
+          <path
+            d="M8.5 9l10 7.5M8.5 15l10-7.5"
+            stroke="#174D3A"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
+    case "gDNA Isolation":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
+          <path
+            d="M8 3c0 4 8 5 8 9s-8 5-8 9M16 3c0 4-8 5-8 9s8 5 8 9"
+            stroke="#174D3A"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          <path d="M9.5 6h5M9.5 18h5" stroke="#10B981" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+
+    case "qPCR":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
+          <path d="M4 19.5h16M4 4.5v15" stroke="#9CA3AF" strokeWidth="1.4" strokeLinecap="round" />
+          <path
+            d="M5 17.5c3.5 0 4.8-.5 6.2-5.5s2.5-5.5 7.3-5.5"
+            stroke="#174D3A"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
+    case "Agarose Gel Electrophoresis":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
+          <rect x="4" y="3.5" width="16" height="17" rx="2.5" stroke="#174D3A" strokeWidth="1.5" />
+          <path
+            d="M7.5 8h2.5M14 8h2.5M7.5 12h2.5M14 13.5h2.5M7.5 16.5h2.5M14 17h2.5"
+            stroke="#0284C7"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
+    /* In-Silico & Bioinformatics */
+    case "AutoDock Vina":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
+          <path
+            d="M5 15a7 7 0 0 1 14 0"
+            stroke="#174D3A"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+          />
+          <polygon points="12,5 15,8 12,11 9,8" fill="#10B981" />
+          <circle cx="12" cy="16" r="2.2" fill="#174D3A" />
+        </svg>
+      );
+
+    case "H-DOCK":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
+          <circle cx="9" cy="12" r="4.5" fill="#174D3A" fillOpacity="0.18" stroke="#174D3A" strokeWidth="1.5" />
+          <circle cx="15" cy="12" r="4.5" fill="#0284C7" fillOpacity="0.18" stroke="#0284C7" strokeWidth="1.5" />
+        </svg>
+      );
+
+    case "GROMACS (MD Simulation)":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
+          <ellipse cx="12" cy="12" rx="8.5" ry="3.5" transform="rotate(35 12 12)" stroke="#174D3A" strokeWidth="1.4" />
+          <ellipse cx="12" cy="12" rx="8.5" ry="3.5" transform="rotate(-35 12 12)" stroke="#0284C7" strokeWidth="1.4" />
+          <circle cx="12" cy="12" r="2" fill="#174D3A" />
+        </svg>
+      );
+
+    case "PyMOL & 3Dmol.js":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
+          <polygon
+            points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"
+            stroke="#174D3A"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <path d="M12 12v9M12 12l8-4.5M12 12L4 7.5" stroke="#10B981" strokeWidth="1.4" />
+        </svg>
+      );
+
+    case "AlphaFold":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
+          <path
+            d="M4.5 17c2.5-7 5-10 7.5-4s5-3 7.5-7"
+            stroke="#0284C7"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <circle cx="12" cy="13" r="2" fill="#174D3A" />
+        </svg>
+      );
+
+    case "OpenBabel & SwissADME":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
+          <polygon
+            points="12,4 18.5,7.8 18.5,15.5 12,19.3 5.5,15.5 5.5,7.8"
+            stroke="#174D3A"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <circle cx="12" cy="11.6" r="3" stroke="#10B981" strokeWidth="1.4" />
+        </svg>
+      );
+
+    case "Cytoscape":
+      return (
+        <img
+          src="/images/skills/cytoscape.svg"
+          alt=""
+          className="h-3.5 w-3.5 shrink-0 object-contain"
+          aria-hidden="true"
+        />
+      );
+
+    case "catRAPIDomics":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
+          <path
+            d="M4 15c2.5-6 4.5-6 7 0s4.5-6 9-6"
+            stroke="#7C3AED"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+          />
+          <circle cx="11" cy="15" r="1.6" fill="#174D3A" />
+        </svg>
+      );
+
+    case "RNAcomposer & RNAfold":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
+          <path
+            d="M8.5 19v-8.5a3.5 3.5 0 0 1 7 0V19"
+            stroke="#174D3A"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          <path d="M8.5 12h7M8.5 15h7M8.5 18h7" stroke="#10B981" strokeWidth="1.4" />
+        </svg>
+      );
+
+    case "Clustal Omega":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" aria-hidden="true">
+          <path d="M4 7h6M12 7h8" stroke="#174D3A" strokeWidth="2" strokeLinecap="round" />
+          <path d="M4 12h10M16 12h4" stroke="#0284C7" strokeWidth="2" strokeLinecap="round" />
+          <path d="M4 17h4M10 17h10" stroke="#EA580C" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
+
+    /* Programming, AI & Infra */
     case "Python":
       return (
         <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
