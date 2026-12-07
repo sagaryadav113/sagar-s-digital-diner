@@ -488,40 +488,14 @@ const Index = () => {
         )}
       </header>
 
-      {/* Full-bleed Hero with AINN Neuron Wall Background */}
+      {/* Hero Section */}
       <section
         id="home"
-        className="relative flex min-h-[calc(100vh-4rem)] items-end overflow-hidden border-b border-[#E5E2DC] bg-[#0C100F] md:items-center"
+        className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden border-b border-[#E5E2DC] bg-[#F2EAE0]"
       >
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-top"
-          style={{ backgroundImage: "url('/images/hero-bg.jpg')" }}
-        />
-        {/* Feathered optical blur on right text zone only */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 backdrop-blur-[7px]"
-          style={{
-            WebkitMaskImage:
-              "linear-gradient(270deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 38%, rgba(0,0,0,0) 64%)",
-            maskImage:
-              "linear-gradient(270deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 38%, rgba(0,0,0,0) 64%)",
-          }}
-        />
-        {/* Multi-stop directional editorial scrim on right side */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(270deg, rgba(10,14,13,0.92) 0%, rgba(10,14,13,0.78) 38%, rgba(10,14,13,0.22) 64%, rgba(10,14,13,0.04) 100%)",
-          }}
-        />
-
         <div className="relative mx-auto flex w-full max-w-[1280px] flex-col items-center justify-between gap-10 px-6 py-10 sm:px-10 md:flex-row md:items-center md:py-12 lg:px-12">
           <div className="flex shrink-0 flex-col items-center self-center">
-            <div className="flex h-56 w-56 items-center justify-center overflow-hidden rounded-full border-4 border-white/90 bg-white shadow-xl sm:h-[272px] sm:w-[272px]">
+            <div className="flex h-56 w-56 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-white shadow-md sm:h-[272px] sm:w-[272px]">
               {!imgError ? (
                 <img
                   src="/headshot.jpg"
@@ -544,7 +518,7 @@ const Index = () => {
 
           <div className="max-w-[560px] text-left md:ml-auto">
             <div className="flex flex-wrap items-center gap-4">
-              <h1 className="text-[40px] font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-[52px]">
+              <h1 className="text-[40px] font-bold leading-[1.08] tracking-[-0.03em] text-[#111111] sm:text-[52px]">
                 Sagar Yadav
               </h1>
               <div
@@ -557,16 +531,16 @@ const Index = () => {
                     src={inst.src}
                     alt={inst.name}
                     title={inst.name}
-                    className="h-10 w-10 object-contain drop-shadow-[0_1px_5px_rgba(255,255,255,0.35)] transition-transform duration-200 hover:z-10 hover:scale-110 sm:h-11 sm:w-11"
+                    className="h-10 w-10 object-contain drop-shadow-sm transition-transform duration-200 hover:z-10 hover:scale-110 sm:h-11 sm:w-11"
                   />
                 ))}
               </div>
             </div>
-            <p className="mt-3 text-[18px] font-medium leading-[1.45] tracking-[-0.01em] text-white sm:text-[21px]">
+            <p className="mt-3 text-[18px] font-medium leading-[1.45] tracking-[-0.01em] text-[#111111] sm:text-[21px]">
               Exploring the intersection of neuroscience, biology and artificial
               intelligence.
             </p>
-            <p className="mt-3.5 text-[15.5px] leading-[1.7] text-[#E5E7EB]">
+            <p className="mt-3.5 text-[15.5px] leading-[1.7] text-[#444444]">
               Neuroscience undergraduate at Amity University, Noida, working
               across wet-lab Zebrafish (<em>Danio rerio</em>) neurobehavioral
               models, computational structural biology, and open-source
@@ -577,7 +551,7 @@ const Index = () => {
             <div className="mt-7 flex flex-wrap items-center gap-6">
               <a
                 href="#research"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:text-[#A7F3D0] hover:decoration-[#A7F3D0]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111111] underline decoration-[#111111]/30 underline-offset-4 transition-colors hover:text-[#174D3A] hover:decoration-[#174D3A]"
               >
                 <span>View my research</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -585,14 +559,14 @@ const Index = () => {
               <a
                 href="/Sagar-Yadav-CV.pdf"
                 download="Sagar-Yadav-CV.pdf"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-white/95 underline decoration-white/40 underline-offset-4 transition-colors hover:text-[#A7F3D0] hover:decoration-[#A7F3D0]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#111111] underline decoration-[#111111]/30 underline-offset-4 transition-colors hover:text-[#174D3A] hover:decoration-[#174D3A]"
               >
-                <Download className="h-4 w-4 text-[#A7F3D0]" aria-hidden="true" />
+                <Download className="h-4 w-4 text-[#174D3A]" aria-hidden="true" />
                 <span>Download CV</span>
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center text-sm font-medium text-white/95 underline decoration-white/40 underline-offset-4 transition-colors hover:text-[#A7F3D0] hover:decoration-[#A7F3D0]"
+                className="inline-flex items-center text-sm font-medium text-[#111111] underline decoration-[#111111]/30 underline-offset-4 transition-colors hover:text-[#174D3A] hover:decoration-[#174D3A]"
               >
                 Contact me
               </a>
