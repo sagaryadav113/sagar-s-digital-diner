@@ -170,9 +170,9 @@ const Build = () => {
               Get Your Portfolio to Places, Not Just Your Folder
             </h1>
             <p className="mt-4 max-w-2xl text-[15.5px] leading-[1.7] text-[#444444]">
-              A clean, editorial personal website designed for fellowship
-              reviewers, lab PIs, and tech recruiters—with your research,
-              certificates, and live PDF CV in one shareable link.
+              A clean, editorial personal website designed for reviewers, PIs,
+              tech recruiters —with your research, certificates, and live PDF CV
+              in one shareable link.
             </p>
           </div>
 
