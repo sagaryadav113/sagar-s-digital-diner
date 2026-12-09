@@ -166,10 +166,7 @@ const Build = () => {
         <HeroBackgroundArt />
         <div className="relative mx-auto max-w-[1280px] px-6 py-14 sm:px-10 sm:py-16 lg:px-12">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center rounded-full border border-[#E5E2DC] bg-white/80 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#174D3A] uppercase">
-              Portfolio Build Service · Students &amp; Researchers
-            </span>
-            <h1 className="mt-4 text-[34px] font-bold leading-[1.1] tracking-[-0.03em] text-[#111111] sm:text-[46px]">
+            <h1 className="text-[34px] font-bold leading-[1.1] tracking-[-0.03em] text-[#111111] sm:text-[46px]">
               Get Your Portfolio to Places, Not Just Your Folder
             </h1>
             <p className="mt-4 max-w-2xl text-[15.5px] leading-[1.7] text-[#444444]">
