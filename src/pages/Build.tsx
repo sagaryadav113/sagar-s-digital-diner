@@ -1,0 +1,402 @@
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Check,
+  Github,
+  Mail,
+  MessageCircle,
+} from "lucide-react";
+import { HeroBackgroundArt } from "@/components/HeroBackgroundArt";
+import { Reveal } from "@/components/Reveal";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { buildServiceMailtoUrl, buildWhatsAppUrl } from "@/lib/serviceConfig";
+
+interface PricingTier {
+  name: string;
+  price: string;
+  tagline: string;
+  popular?: boolean;
+  features: string[];
+  ctaLabel: string;
+}
+
+const PROCESS_STEPS = [
+  {
+    num: "01",
+    title: "Share Your CV & Details",
+    detail: "Send your resume, headshot, project links, and preferred theme.",
+  },
+  {
+    num: "02",
+    title: "Live Preview in 24–48h",
+    detail: "Review your interactive site on mobile & desktop before final sign-off.",
+  },
+  {
+    num: "03",
+    title: "Launch & Share",
+    detail: "Go live on .vercel.app or your custom domain with zero hosting fees.",
+  },
+];
+
+const PRICING_TIERS: PricingTier[] = [
+  {
+    name: "Starter",
+    price: "₹999",
+    tagline: "Clean academic or developer presence ready for applications.",
+    features: [
+      "Single-page responsive portfolio (About, Projects, Skills, Contact)",
+      "Free .vercel.app hosting setup",
+      "3–4 day delivery",
+      "1 revision included",
+    ],
+    ctaLabel: "Book Starter",
+  },
+  {
+    name: "Standard",
+    price: "₹1,499",
+    tagline: "Built for fellowship reviewers, lab PIs, and tech recruiters.",
+    popular: true,
+    features: [
+      "Everything in Starter",
+      "Experience & Interactive Certificates Lightbox",
+      "Built-in Live Resume with 1-Click Save PDF",
+      "Choice of 4 color themes",
+      "Google Search SEO setup",
+      "48-hour delivery",
+      "2 revisions included",
+    ],
+    ctaLabel: "Book Standard",
+  },
+  {
+    name: "Pro Identity",
+    price: "₹2,499",
+    tagline: "Custom personal brand with priority turnaround & domain setup.",
+    features: [
+      "Everything in Standard",
+      "Custom color palette & minimalist monogram",
+      "Custom .in / .com domain connection (domain fee paid directly by client)",
+      "Priority 24-hour delivery",
+      "14 days of free post-launch edits",
+    ],
+    ctaLabel: "Book Pro Identity",
+  },
+];
+
+const FAQ_ITEMS = [
+  {
+    id: "payment",
+    question: "How does payment work?",
+    answer:
+      "50% UPI advance to start your build, and the remaining 50% only after you review and approve your live preview link.",
+  },
+  {
+    id: "hosting",
+    question: "Are there any recurring monthly hosting fees?",
+    answer:
+      "Zero recurring hosting fees. Your portfolio is deployed on Vercel's free tier, so it stays fast and online at ₹0/month. If you choose a custom .in or .com domain on Pro Identity, you pay the domain registrar directly at renewal.",
+  },
+  {
+    id: "ownership",
+    question: "Do I own the code and my custom domain?",
+    answer:
+      "Yes — 100% client ownership. You get full access to your source code repository and your custom domain remains registered in your own name.",
+  },
+  {
+    id: "materials",
+    question: "What do I need to share to get started?",
+    answer:
+      "Just your latest CV/resume (PDF or Doc), a headshot (optional), links to your projects/publications/GitHub, and any certificate photos you'd like featured in the lightbox.",
+  },
+];
+
+const Build = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#FAF9F6] text-[#111111] selection:bg-[#E8F0EC] selection:text-[#174D3A]">
+      {/* Sticky Top Navbar */}
+      <header className="sticky top-0 z-50 border-b border-[#E5E2DC] bg-[#FAF9F6]/90 backdrop-blur-sm">
+        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-6 sm:px-10 lg:px-12">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2.5 text-sm font-bold tracking-[0.08em] text-[#111111] uppercase"
+          >
+            <img
+              src="/images/sagar-logo.png"
+              alt="Sagar logo"
+              className="h-6 w-auto object-contain"
+            />
+            <span>SAGAR YADAV</span>
+          </Link>
+
+          <div className="flex items-center gap-4 sm:gap-5">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#555555] transition-colors hover:text-[#174D3A]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Back to Portfolio</span>
+            </Link>
+
+            <a
+              href="https://github.com/sagaryadav113"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-1.5 text-sm font-medium text-[#111111] transition-colors hover:text-[#174D3A] sm:inline-flex"
+              aria-label="Sagar Yadav on GitHub"
+            >
+              <Github className="h-4 w-4" />
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative overflow-hidden border-b border-[#E5E2DC] bg-[#F2EAE0]">
+        <HeroBackgroundArt />
+        <div className="relative mx-auto max-w-[1280px] px-6 py-14 sm:px-10 sm:py-16 lg:px-12">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center rounded-full border border-[#E5E2DC] bg-white/80 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#174D3A] uppercase">
+              Portfolio Build Service · Students &amp; Researchers
+            </span>
+            <h1 className="mt-4 text-[34px] font-bold leading-[1.1] tracking-[-0.03em] text-[#111111] sm:text-[46px]">
+              Get Your Portfolio to Places, Not Just Your Folder
+            </h1>
+            <p className="mt-4 max-w-2xl text-[15.5px] leading-[1.7] text-[#444444]">
+              A clean, editorial personal website designed for fellowship
+              reviewers, lab PIs, and tech recruiters—with your research,
+              certificates, and live PDF CV in one shareable link.
+            </p>
+          </div>
+
+          {/* 3-Step Process Strip */}
+          <div className="mt-10 grid grid-cols-1 gap-3.5 md:grid-cols-3">
+            {PROCESS_STEPS.map((step) => (
+              <div
+                key={step.num}
+                className="rounded-xl border border-[#E5E2DC] bg-white/90 p-4 backdrop-blur-sm"
+              >
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-mono text-xs font-semibold tracking-wider text-[#174D3A]">
+                    {step.num}
+                  </span>
+                  <span className="text-[#CFCBC2]" aria-hidden="true">
+                    —
+                  </span>
+                  <h2 className="text-[13.5px] font-bold tracking-[0.02em] text-[#111111]">
+                    {step.title}
+                  </h2>
+                </div>
+                <p className="mt-1.5 text-[12.5px] leading-[1.55] text-[#555555]">
+                  {step.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <main className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
+        {/* 01 — PLANS & PRICING */}
+        <section
+          id="pricing"
+          aria-labelledby="pricing-heading"
+          className="py-12"
+        >
+          <div className="mb-6 flex items-baseline gap-3">
+            <span className="font-mono text-xs font-semibold tracking-wider text-[#174D3A]">
+              01
+            </span>
+            <span className="text-[#CFCBC2]" aria-hidden="true">
+              —
+            </span>
+            <h2
+              id="pricing-heading"
+              className="text-[15px] font-bold tracking-[0.06em] text-[#111111] uppercase"
+            >
+              Plans &amp; Pricing
+            </h2>
+          </div>
+
+          <Reveal>
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+              {PRICING_TIERS.map((tier) => {
+                const whatsappHref = buildWhatsAppUrl(
+                  `Hi Sagar! I'd like to book the ${tier.name} (${tier.price}) portfolio package.`
+                );
+                const emailHref = buildServiceMailtoUrl(
+                  `Portfolio Build — ${tier.name} (${tier.price})`,
+                  `Hi Sagar,\n\nI'd like to book the ${tier.name} (${tier.price}) portfolio package.\n\nHere are my details:\n- Name:\n- Current role / university:\n- Links (LinkedIn / GitHub / CV):\n`
+                );
+
+                return (
+                  <article
+                    key={tier.name}
+                    className={`flex flex-col rounded-xl border bg-white p-6 transition-colors ${
+                      tier.popular
+                        ? "border-[#174D3A] shadow-sm ring-1 ring-[#174D3A]/15"
+                        : "border-[#E5E2DC] hover:border-[#CFCBC2]"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <h3 className="text-[16px] font-bold tracking-tight text-[#111111]">
+                          {tier.name}
+                        </h3>
+                        <p className="mt-1 text-[12.5px] leading-[1.5] text-[#555555]">
+                          {tier.tagline}
+                        </p>
+                      </div>
+                      {tier.popular && (
+                        <span className="shrink-0 rounded-full bg-[#E8F0EC] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#174D3A]">
+                          Most Popular
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="mt-5 border-b border-[#E5E2DC] pb-4">
+                      <span className="text-[32px] font-bold tracking-[-0.03em] text-[#111111]">
+                        {tier.price}
+                      </span>
+                      <span className="ml-1.5 text-[12px] font-medium text-[#555555]">
+                        one-time
+                      </span>
+                    </div>
+
+                    <ul className="mt-5 flex-1 space-y-2.5 text-[13px] leading-[1.5] text-[#444444]">
+                      {tier.features.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2.5">
+                          <Check
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#174D3A]"
+                            aria-hidden="true"
+                          />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-6 flex flex-col gap-2.5 pt-2">
+                      <a
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors ${
+                          tier.popular
+                            ? "bg-[#174D3A] text-white hover:bg-[#111111]"
+                            : "bg-[#111111] text-white hover:bg-[#174D3A]"
+                        }`}
+                      >
+                        <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                        <span>{tier.ctaLabel} on WhatsApp</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+
+                      <a
+                        href={emailHref}
+                        className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-4 text-[12.5px] font-medium text-[#555555] transition-colors hover:border-[#174D3A] hover:text-[#174D3A]"
+                      >
+                        <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Or send details via Email</span>
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </Reveal>
+        </section>
+
+        {/* 02 — TERMS & FAQ */}
+        <section
+          id="faq"
+          aria-labelledby="faq-heading"
+          className="border-t border-[#E5E2DC] py-12"
+        >
+          <div className="mb-6 flex items-baseline gap-3">
+            <span className="font-mono text-xs font-semibold tracking-wider text-[#174D3A]">
+              02
+            </span>
+            <span className="text-[#CFCBC2]" aria-hidden="true">
+              —
+            </span>
+            <h2
+              id="faq-heading"
+              className="text-[15px] font-bold tracking-[0.06em] text-[#111111] uppercase"
+            >
+              Terms &amp; FAQ
+            </h2>
+          </div>
+
+          <Reveal>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {/* Compact Terms Summary */}
+              <div className="rounded-xl border border-[#E5E2DC] bg-white p-5">
+                <p className="font-mono text-[11px] font-semibold tracking-wider text-[#174D3A] uppercase">
+                  Key Terms
+                </p>
+                <ul className="mt-3 space-y-2.5 text-[13px] leading-[1.55] text-[#555555]">
+                  <li>
+                    <strong className="text-[#111111]">50 / 50 Payment:</strong>{" "}
+                    50% UPI advance, 50% after live preview approval.
+                  </li>
+                  <li>
+                    <strong className="text-[#111111]">Zero Hosting Fees:</strong>{" "}
+                    Deployed on Vercel with ₹0/month recurring hosting.
+                  </li>
+                  <li>
+                    <strong className="text-[#111111]">100% Ownership:</strong>{" "}
+                    Full ownership of your source code and custom domain.
+                  </li>
+                </ul>
+              </div>
+
+              {/* FAQ Accordion */}
+              <div className="rounded-xl border border-[#E5E2DC] bg-white px-5 py-2 md:col-span-2">
+                <Accordion type="single" collapsible defaultValue="payment">
+                  {FAQ_ITEMS.map((item, idx) => (
+                    <AccordionItem
+                      key={item.id}
+                      value={item.id}
+                      className={
+                        idx === FAQ_ITEMS.length - 1
+                          ? "border-b-0"
+                          : "border-[#E5E2DC]"
+                      }
+                    >
+                      <AccordionTrigger className="py-3.5 text-left text-[13.5px] font-semibold text-[#111111] hover:text-[#174D3A] hover:no-underline">
+                        {item.question}
+                      </AccordionTrigger>
+                      <AccordionContent className="text-[13px] leading-[1.6] text-[#555555]">
+                        {item.answer}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t border-[#E5E2DC]">
+        <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-2 px-6 py-6 text-[13px] text-[#555555] sm:flex-row sm:px-10 lg:px-12">
+          <span>© 2026 Sagar Yadav</span>
+          <span>webwithsagar.in</span>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default Build;

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
+  ArrowRight,
   ArrowUpRight,
   Award,
   BookOpen,
@@ -22,6 +24,7 @@ import { HeroBackgroundArt } from "@/components/HeroBackgroundArt";
 import { MobileCVView } from "@/components/MobileCVView";
 import { Reveal } from "@/components/Reveal";
 import { SkillLogo } from "@/components/SkillLogos";
+import { buildServiceMailtoUrl, buildWhatsAppUrl } from "@/lib/serviceConfig";
 import achievementImagesManifest from "@/data/achievementImages.json";
 
 const AFFILIATIONS = [
@@ -1138,6 +1141,58 @@ const Index = () => {
             </div>
           </div>
           </Reveal>
+        </section>
+
+        {/* Subtle Footer CTA Banner */}
+        <section
+          aria-label="Portfolio build service"
+          className="border-t border-[#E5E2DC] py-10"
+        >
+          <div className="flex flex-col justify-between gap-5 rounded-xl border border-[#E5E2DC] bg-white px-6 py-5 sm:flex-row sm:items-center">
+            <div className="max-w-xl">
+              <p className="text-[14.5px] font-semibold tracking-tight text-[#111111]">
+                Want a portfolio like this?
+              </p>
+              <p className="mt-1 text-[13px] leading-[1.6] text-[#555555]">
+                Get an interactive, mobile-ready personal portfolio with built-in
+                PDF CV export live in 24–48 hours.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 sm:shrink-0">
+              <Link
+                to="/build"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#174D3A] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#111111]"
+              >
+                <span>View Plans &amp; Pricing</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <div className="flex items-center gap-3 text-[12.5px] font-medium text-[#555555]">
+                <a
+                  href={buildWhatsAppUrl(
+                    "Hi Sagar! I saw your portfolio and would like to know more about getting one built."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-[#E5E2DC] underline-offset-4 transition-colors hover:text-[#174D3A] hover:decoration-[#174D3A]"
+                >
+                  WhatsApp
+                </a>
+                <span className="text-[#CFCBC2]" aria-hidden="true">
+                  ·
+                </span>
+                <a
+                  href={buildServiceMailtoUrl(
+                    "Portfolio Build Inquiry",
+                    "Hi Sagar,\n\nI saw your portfolio on webwithsagar.in and I'm interested in getting one built for myself.\n"
+                  )}
+                  className="underline decoration-[#E5E2DC] underline-offset-4 transition-colors hover:text-[#174D3A] hover:decoration-[#174D3A]"
+                >
+                  Email
+                </a>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
 
