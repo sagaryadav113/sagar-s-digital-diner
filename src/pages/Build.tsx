@@ -30,8 +30,8 @@ interface PricingTier {
 const PROCESS_STEPS = [
   {
     num: "01",
-    title: "Share Your CV & Details",
-    detail: "Send your resume, headshot, project links, and preferred theme.",
+    title: "Fill an easy Form",
+    detail: "Give your details that you want to show off",
   },
   {
     num: "02",
