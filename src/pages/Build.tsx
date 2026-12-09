@@ -53,8 +53,8 @@ const PRICING_TIERS: PricingTier[] = [
     features: [
       "Single-page responsive portfolio (About, Projects, Skills, Contact)",
       "Free .vercel.app hosting setup",
-      "3–4 day delivery",
-      "1 revision included",
+      "1–2 day delivery",
+      "2 free revision included",
     ],
     ctaLabel: "Book Starter",
   },
@@ -69,8 +69,8 @@ const PRICING_TIERS: PricingTier[] = [
       "Built-in Live Resume with 1-Click Save PDF",
       "Choice of 4 color themes",
       "Google Search SEO setup",
-      "48-hour delivery",
-      "2 revisions included",
+      "24-hour delivery",
+      "4 revisions included",
     ],
     ctaLabel: "Book Standard",
   },
@@ -112,7 +112,7 @@ const FAQ_ITEMS = [
     id: "materials",
     question: "What do I need to share to get started?",
     answer:
-      "Just your latest CV/resume (PDF or Doc), a headshot (optional), links to your projects/publications/GitHub, and any certificate photos you'd like featured in the lightbox.",
+      "You just need to fill a simple form where we collect your latest CV/resume (PDF or Doc), a headshot (optional), links to your projects/publications/GitHub, and any certificate photos you'd like featured in the lightbox.",
   },
 ];
 
@@ -239,11 +239,10 @@ const Build = () => {
                 return (
                   <article
                     key={tier.name}
-                    className={`flex flex-col rounded-xl border bg-white p-6 transition-colors ${
-                      tier.popular
-                        ? "border-[#174D3A] shadow-sm ring-1 ring-[#174D3A]/15"
-                        : "border-[#E5E2DC] hover:border-[#CFCBC2]"
-                    }`}
+                    className={`flex flex-col rounded-xl border bg-white p-6 transition-colors ${tier.popular
+                      ? "border-[#174D3A] shadow-sm ring-1 ring-[#174D3A]/15"
+                      : "border-[#E5E2DC] hover:border-[#CFCBC2]"
+                      }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
@@ -287,11 +286,10 @@ const Build = () => {
                         href={whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors ${
-                          tier.popular
-                            ? "bg-[#174D3A] text-white hover:bg-[#111111]"
-                            : "bg-[#111111] text-white hover:bg-[#174D3A]"
-                        }`}
+                        className={`inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors ${tier.popular
+                          ? "bg-[#174D3A] text-white hover:bg-[#111111]"
+                          : "bg-[#111111] text-white hover:bg-[#174D3A]"
+                          }`}
                       >
                         <MessageCircle className="h-4 w-4" aria-hidden="true" />
                         <span>{tier.ctaLabel} on WhatsApp</span>
@@ -303,7 +301,7 @@ const Build = () => {
                         className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-4 text-[12.5px] font-medium text-[#555555] transition-colors hover:border-[#174D3A] hover:text-[#174D3A]"
                       >
                         <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Or send details via Email</span>
+                        <span>Or contact via Email</span>
                       </a>
                     </div>
                   </article>
