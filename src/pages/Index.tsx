@@ -534,7 +534,7 @@ const Index = () => {
                   width={272}
                   height={272}
                   onError={() => setImgError(true)}
-                  className="h-full w-full object-cover object-top"
+                  className="h-full w-full scale-[1.12] object-cover object-center"
                 />
               ) : (
                 <span
