@@ -226,53 +226,15 @@ const Build = () => {
           </div>
 
           <Reveal>
-            {/* Market Rate vs. Student-Friendly Pricing Callout */}
-            <div className="mb-7 flex flex-col justify-between gap-5 rounded-xl border border-[#E5E2DC] bg-white p-5 shadow-sm sm:p-6 lg:flex-row lg:items-center">
-              <div className="max-w-2xl">
-                <p className="font-mono text-[11px] font-semibold tracking-wider text-[#174D3A] uppercase">
-                  Why This Exists · Market Rate Comparison
-                </p>
-                <p className="mt-1.5 text-[15px] font-semibold leading-snug text-[#111111] sm:text-[16px]">
-                  An SEO-optimized personal portfolio in India typically costs{" "}
-                  <span className="underline decoration-[#CFCBC2] underline-offset-4">
-                    ₹8,000–₹40,000
-                  </span>{" "}
-                  from freelancers and{" "}
-                  <span className="underline decoration-[#CFCBC2] underline-offset-4">
-                    ₹40,000–₹80,000+
-                  </span>{" "}
-                  from agencies.
-                </p>
-                <p className="mt-1.5 text-[13px] leading-[1.6] text-[#555555]">
-                  I keep it accessible for students and researchers—giving you
-                  editorial design, Google Search SEO, interactive certificates,
-                  and a live PDF CV at a fraction of agency rates.
-                </p>
-              </div>
-
-              <div className="flex shrink-0 items-center gap-4 rounded-xl border border-[#E5E2DC] bg-[#FAF9F6] px-4 py-3 sm:px-5">
-                <div>
-                  <p className="text-[11px] font-medium text-[#777777]">
-                    Typical Market Cost
-                  </p>
-                  <p className="text-[15px] font-semibold text-[#888888] line-through">
-                    ₹8,000 – ₹80,000+
-                  </p>
-                </div>
-                <div className="h-8 w-px bg-[#E5E2DC]" aria-hidden="true" />
-                <div>
-                  <div className="flex items-center gap-2">
-                    <p className="text-[11px] font-semibold text-[#174D3A]">
-                      Here, Starting At
-                    </p>
-                    <span className="rounded-full bg-[#E8F0EC] px-2 py-0.5 text-[10px] font-bold text-[#174D3A]">
-                      Save 85%+
-                    </span>
-                  </div>
-                  <p className="text-[22px] font-bold tracking-tight text-[#111111]">
-                    ₹999
-                  </p>
-                </div>
+            {/* Floating Market Rate Screenshot */}
+            <div className="mb-8 flex justify-center">
+              <div className="w-full max-w-sm overflow-hidden rounded-2xl border border-[#E5E2DC] bg-white p-2 shadow-md">
+                <img
+                  src="/images/market-rate-proof.jpg"
+                  alt="Typical cost of an SEO-optimized personal portfolio website in India: ₹8,000–₹40,000 from freelancers and ₹40,000–₹80,000+ from agencies"
+                  className="w-full rounded-xl object-cover"
+                  loading="lazy"
+                />
               </div>
             </div>
 
