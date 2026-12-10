@@ -226,15 +226,60 @@ const Build = () => {
           </div>
 
           <Reveal>
-            {/* Floating Market Rate Screenshot */}
-            <div className="mb-8 flex justify-center">
-              <div className="w-full max-w-sm overflow-hidden rounded-2xl border border-[#E5E2DC] bg-white p-2 shadow-md">
+            {/* Floating Market Rate Screenshot + Value Proposition */}
+            <div className="mb-8 grid grid-cols-1 items-center gap-6 rounded-2xl border border-[#E5E2DC] bg-white p-5 shadow-sm sm:p-6 md:grid-cols-[300px_1fr] lg:gap-8">
+              <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-xl border border-[#E5E2DC] bg-[#FAF9F6] p-1.5 shadow-sm">
                 <img
                   src="/images/market-rate-proof.jpg"
                   alt="Typical cost of an SEO-optimized personal portfolio website in India: ₹8,000–₹40,000 from freelancers and ₹40,000–₹80,000+ from agencies"
-                  className="w-full rounded-xl object-cover"
+                  className="w-full rounded-lg object-cover"
                   loading="lazy"
                 />
+              </div>
+
+              <div className="space-y-3.5">
+                <span className="inline-flex items-center rounded-full bg-[#E8F0EC] px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-[#174D3A] uppercase">
+                  Save 85%+ vs. Market Rates
+                </span>
+                <h3 className="text-[22px] font-bold leading-tight tracking-[-0.02em] text-[#111111] sm:text-[26px]">
+                  Agency-grade portfolio. Student-friendly pricing.
+                </h3>
+                <p className="text-[14px] leading-[1.65] text-[#555555]">
+                  Freelancers and agencies routinely quote{" "}
+                  <strong className="font-semibold text-[#111111]">
+                    ₹8,000–₹80,000+
+                  </strong>{" "}
+                  for an SEO-optimized portfolio. You get the exact same clean
+                  editorial design, Google Search SEO, interactive certificates,
+                  and a live PDF CV—without the agency markup.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <div className="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2">
+                    <p className="text-[10.5px] font-medium text-[#777777] uppercase">
+                      Market Rate
+                    </p>
+                    <p className="text-[14px] font-semibold text-[#888888] line-through">
+                      ₹8,000 – ₹80,000+
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-[#174D3A]/30 bg-[#E8F0EC]/60 px-3.5 py-2">
+                    <p className="text-[10.5px] font-semibold text-[#174D3A] uppercase">
+                      Here, Starting At
+                    </p>
+                    <p className="text-[16px] font-bold text-[#111111]">
+                      ₹999
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2">
+                    <p className="text-[10.5px] font-medium text-[#777777] uppercase">
+                      Monthly Hosting
+                    </p>
+                    <p className="text-[14px] font-bold text-[#174D3A]">
+                      ₹0 / month
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
 
