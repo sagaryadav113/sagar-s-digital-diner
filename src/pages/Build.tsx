@@ -228,13 +228,56 @@ const Build = () => {
           <Reveal>
             {/* Floating Market Rate Screenshot + Value Proposition */}
             <div className="mb-8 grid grid-cols-1 items-center gap-6 rounded-2xl border border-[#E5E2DC] bg-white p-5 shadow-sm sm:p-6 md:grid-cols-[300px_1fr] lg:gap-8">
-              <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-xl border border-[#E5E2DC] bg-[#FAF9F6] p-1.5 shadow-sm">
-                <img
-                  src="/images/market-rate-proof.jpg"
-                  alt="Typical cost of an SEO-optimized personal portfolio website in India: ₹8,000–₹40,000 from freelancers and ₹40,000–₹80,000+ from agencies"
-                  className="w-full rounded-lg object-cover"
-                  loading="lazy"
-                />
+              <div className="mx-auto flex w-full max-w-[300px] flex-col gap-2.5">
+                {/* 4 AI Logos Consensus Strip */}
+                <div className="flex flex-col items-center gap-1.5 rounded-xl border border-[#E5E2DC] bg-[#FAF9F6] px-3 py-2">
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    {/* ChatGPT */}
+                    <span className="inline-flex items-center gap-1 rounded-md border border-[#E5E2DC] bg-white px-2 py-0.5 text-[10.5px] font-semibold text-[#111111]">
+                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-[#10A37F]" fill="currentColor" aria-hidden="true">
+                        <path d="M22.28 9.82a5.98 5.98 0 0 0-.52-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07Zm-9.02 12.61a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .4-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.5 4.5Zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.08 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06l-4.84 2.79a4.5 4.5 0 0 1-6.13-1.64ZM2.34 7.9a4.48 4.48 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L4 14.01A4.5 4.5 0 0 1 2.34 7.9Zm16.6 3.86-5.84-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.69 8.1v-5.67a.79.79 0 0 0-.39-.68Zm2.01-3.02-.14-.08-4.78-2.76a.78.78 0 0 0-.78 0L9.41 9.27V6.94a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.65ZM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.79.79 0 0 0-.4.68v6.72Zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5v-3Z" />
+                      </svg>
+                      <span>ChatGPT</span>
+                    </span>
+
+                    {/* Claude */}
+                    <span className="inline-flex items-center gap-1 rounded-md border border-[#E5E2DC] bg-white px-2 py-0.5 text-[10.5px] font-semibold text-[#111111]">
+                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-[#D97757]" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2l1.65 6.35L20 7.2l-4.4 4.8L20 16.8l-6.35-1.15L12 22l-1.65-6.35L4 16.8l4.4-4.8L4 7.2l6.35 1.15L12 2z" />
+                      </svg>
+                      <span>Claude</span>
+                    </span>
+
+                    {/* Gemini */}
+                    <span className="inline-flex items-center gap-1 rounded-md border border-[#E5E2DC] bg-white px-2 py-0.5 text-[10.5px] font-semibold text-[#111111]">
+                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-[#4285F4]" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2C12 7.52 16.48 12 22 12C16.48 12 12 16.48 12 22C12 16.48 7.52 12 2 12C7.52 12 12 7.52 12 2Z" />
+                      </svg>
+                      <span>Gemini</span>
+                    </span>
+
+                    {/* Grok */}
+                    <span className="inline-flex items-center gap-1 rounded-md border border-[#E5E2DC] bg-white px-2 py-0.5 text-[10.5px] font-semibold text-[#111111]">
+                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-[#111111]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="8.5" />
+                        <path d="M7.5 16.5L17 7" />
+                      </svg>
+                      <span>Grok</span>
+                    </span>
+                  </div>
+                  <p className="text-[10.5px] font-medium text-[#555555]">
+                    Same answer across all 4 AI models
+                  </p>
+                </div>
+
+                <div className="overflow-hidden rounded-xl border border-[#E5E2DC] bg-[#FAF9F6] p-1.5 shadow-sm">
+                  <img
+                    src="/images/market-rate-proof.jpg"
+                    alt="Typical cost of an SEO-optimized personal portfolio website in India: ₹8,000–₹40,000 from freelancers and ₹40,000–₹80,000+ from agencies"
+                    className="w-full rounded-lg object-cover"
+                    loading="lazy"
+                  />
+                </div>
               </div>
 
               <div className="space-y-3.5">
